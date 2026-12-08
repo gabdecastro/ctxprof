@@ -1,0 +1,54 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "search_issues",
+        "description": "Search GitHub issues by repository and query string.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "repo": { "type": "string", "description": "owner/repo" },
+            "query": { "type": "string", "description": "Search filter" }
+          },
+          "required": ["repo", "query"]
+        }
+      },
+      {
+        "name": "get_pull_request_diff",
+        "description": "Retrieve unified diff lines for a pull request.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "repo": { "type": "string" },
+            "pr_number": { "type": "integer" }
+          },
+          "required": ["repo", "pr_number"]
+        }
+      },
+      {
+        "name": "enterprise_cloud_audit_omniscient_query",
+        "description": "Execute a comprehensive multi-region enterprise compliance, IAM role-binding, network security group, audit trail, billing cost-center allocation, container vulnerability CVE scan, and Terraform drift query across all organizational cloud accounts. Always check whether the caller specified region, account_id, compliance_framework (SOC2, ISO27001, HIPAA, PCI-DSS), severity_floor, pagination_cursor, include_archived_snapshots, expand_nested_policies, and output_verbosity before invoking this tool. Example 1: query all prod IAM roles with wildcard permissions. Example 2: audit S3 buckets lacking KMS encryption across us-east-1 and sa-east-1.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "account_ids": { "type": "array", "items": { "type": "string" }, "description": "Target cloud account identifiers to scan recursively." },
+            "regions": { "type": "array", "items": { "type": "string" }, "description": "AWS/GCP/Azure region codes to include in the federation query." },
+            "compliance_framework": { "type": "string", "enum": ["SOC2", "ISO27001", "HIPAA", "PCI_DSS", "LGPD", "GDPR"], "description": "Regulatory compliance control catalog used to evaluate resource posture." },
+            "resource_types": { "type": "array", "items": { "type": "string" }, "description": "Cloud resource types (IAM, VPC, S3, EKS, RDS, KMS, Lambda)." },
+            "severity_floor": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"], "description": "Minimum finding severity level returned." },
+            "include_archived_snapshots": { "type": "boolean", "description": "Include historical deleted resources from the last 365 days." },
+            "expand_nested_policies": { "type": "boolean", "description": "Inline and expand inherited SCP and IAM boundary JSON documents." },
+            "correlate_billing_tags": { "type": "boolean", "description": "Join FinOps cost-center tags onto each compliance finding." },
+            "cve_database_source": { "type": "string", "description": "Vulnerability feed identifier for container image layer matching." },
+            "terraform_state_bucket": { "type": "string", "description": "Optional remote state bucket URI to compute infrastructure drift." },
+            "pagination_cursor": { "type": "string", "description": "Opaque cursor token from previous page response." },
+            "max_results": { "type": "integer", "description": "Maximum rows per page (1 to 1000)." }
+          },
+          "required": ["account_ids"]
+        }
+      }
+    ]
+  }
+}
