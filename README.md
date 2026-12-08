@@ -27,7 +27,7 @@ Run directly with [`uv`](https://docs.astral.sh/uv/) or install via `pip`:
 
 ```bash
 # Clone & install locally
-git clone https://github.com/your-username/ctxprof.git
+git clone https://github.com/gabdecastro/ctxprof.git
 cd ctxprof
 uv sync
 

@@ -44,6 +44,11 @@ dev = [
   "ruff>=0.5.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/gabdecastro/ctxprof"
+Repository = "https://github.com/gabdecastro/ctxprof"
+Issues = "https://github.com/gabdecastro/ctxprof/issues"
+
 [project.scripts]
 ctxprof = "ctxprof.cli:app"
 

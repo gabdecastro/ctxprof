@@ -7,7 +7,7 @@ Thank you for helping improve developer tooling for AI Engineers!
 `ctxprof` uses [`uv`](https://docs.astral.sh/uv/) for fast, reproducible Python dependency management:
 
 ```bash
-git clone https://github.com/your-username/ctxprof.git
+git clone https://github.com/gabdecastro/ctxprof.git
 cd ctxprof
 uv sync --extra dev
 ```
