@@ -9,25 +9,27 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v4
-
-      - name: Set up Python ${{ matrix.python-version }}
-        run: uv python install ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --extra dev --python ${{ matrix.python-version }}
+        run: uv sync --frozen
 
       - name: Run Ruff linter
-        run: uv run ruff check src/ tests/
+        run: uv run --frozen ruff check src/ tests/
 
       - name: Run pytest suite
-        run: uv run pytest -v
+        run: uv run --frozen pytest -v
 
       - name: Dogfood CI Context Budget Gate on lean example
-        run: uv run ctxprof analyze examples/lean_anthropic_session.json --min-score 80 --fail-on-critical
+        run: uv run --frozen ctxprof analyze examples/lean_anthropic_session.json --min-score 80 --fail-on-critical
